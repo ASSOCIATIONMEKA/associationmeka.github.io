@@ -3,252 +3,182 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MEKA · Site en construction</title>
-  <!-- Page provisoire : on ne veut pas qu'elle apparaisse sur Google -->
+  <title>MEKA · Mécanique du Karting · ESTACA Laval</title>
+  <meta name="description" content="MEKA, l'association étudiante de l'ESTACA Laval dédiée au karting : endurance KFS, kart-cross électrique Sparkross, simracing, événements et initiations.">
+  <!-- Site en construction : à retirer au lancement -->
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#0A0B1E">
+  <script src="assets/js/gate.js"></script>
+  <meta name="theme-color" content="#0E1014">
+  <meta property="og:title" content="MEKA · Mécanique du Karting · ESTACA Laval">
+  <meta property="og:description" content="MEKA, l'association étudiante de l'ESTACA Laval dédiée au karting : endurance KFS, kart-cross électrique Sparkross, simracing, événements et initiations.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/home-hero.webp">
   <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #0A0B1E;
-      --bg-card: rgba(18, 20, 46, 0.72);
-      --border: rgba(154, 155, 255, 0.18);
-      --accent: #5B5CF0;
-      --accent-2: #7C7FF7;
-      --amber: #FFB020;
-      --danger: #EF4444;
-      --text: #F4F4FB;
-      --muted: #A9ACCF;
-      --display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; }
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      overflow-x: hidden;
-      position: relative;
-    }
-    /* Fond : halo violet + bandes diagonales façon damier de course */
-    body::before {
-      content: "";
-      position: fixed; inset: 0;
-      background:
-        radial-gradient(ellipse 60% 45% at 50% 0%, rgba(91, 92, 240, 0.28), transparent 70%),
-        radial-gradient(ellipse 40% 35% at 85% 100%, rgba(255, 176, 32, 0.10), transparent 70%);
-      pointer-events: none;
-    }
-    body::after {
-      content: "";
-      position: fixed; inset: 0;
-      background: repeating-linear-gradient(-55deg, transparent 0 46px, rgba(255,255,255,0.018) 46px 92px);
-      pointer-events: none;
-    }
-
-    .card {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 460px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 40px 32px 32px;
-      text-align: center;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-      animation: rise .5s ease both;
-    }
-    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-
-    .logo { width: 100%; max-width: 300px; height: auto; display: block; margin: 0 auto 28px; }
-
-    .badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
-      color: var(--amber);
-      background: rgba(255, 176, 32, 0.10);
-      border: 1px solid rgba(255, 176, 32, 0.30);
-      padding: 6px 12px; border-radius: 999px;
-      margin-bottom: 18px;
-    }
-    .badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); animation: pulse 1.6s ease-in-out infinite; }
-    @keyframes pulse { 50% { opacity: .3; } }
-
-    h1 {
-      font-family: var(--display);
-      font-style: italic; font-weight: 800;
-      font-size: 2.4rem; line-height: 1.05;
-      letter-spacing: .3px; text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-    p.lead { color: var(--muted); font-size: .95rem; line-height: 1.55; margin-bottom: 26px; }
-
-    form { display: flex; flex-direction: column; gap: 12px; }
-    label { font-size: .8rem; color: var(--muted); text-align: left; }
-    input[type="password"] {
-      width: 100%;
-      font: inherit; font-size: 1rem;
-      color: var(--text);
-      background: rgba(10, 11, 30, 0.8);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px 14px;
-      outline: none;
-      transition: border-color .15s, box-shadow .15s;
-    }
-    input[type="password"]:focus { border-color: var(--accent-2); box-shadow: 0 0 0 3px rgba(124, 127, 247, 0.25); }
-    input.error { border-color: var(--danger); animation: shake .35s; }
-    @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
-    .msg { min-height: 1.2em; font-size: .85rem; color: var(--danger); }
-
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      width: 100%;
-      font-family: var(--display); font-style: italic; font-weight: 800;
-      font-size: 1.25rem; letter-spacing: .5px; text-transform: uppercase;
-      color: #fff; text-decoration: none;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      border: 0; border-radius: 12px;
-      padding: 13px 18px;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(91, 92, 240, 0.35);
-      transition: transform .15s, box-shadow .15s;
-    }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(91, 92, 240, 0.5); }
-    .btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
-    .btn svg { width: 20px; height: 20px; }
-
-    .hidden { display: none !important; }
-
-    .links { margin-top: 22px; display: flex; justify-content: center; gap: 18px; font-size: .85rem; }
-    .links a { color: var(--muted); text-decoration: none; }
-    .links a:hover { color: var(--text); }
-    .logout { background: none; border: 0; color: var(--muted); font: inherit; font-size: .8rem; cursor: pointer; margin-top: 16px; text-decoration: underline; }
-    .logout:hover { color: var(--text); }
-
-    footer { position: relative; z-index: 1; margin-top: 28px; font-size: .75rem; color: var(--muted); opacity: .7; text-align: center; }
-
-    @media (max-width: 480px) {
-      .card { padding: 32px 22px 26px; }
-      h1 { font-size: 2rem; }
-    }
-  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="preload" as="image" href="assets/img/home-hero.webp">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
 </head>
 <body>
-
-  <main class="card">
-    <img src="meka.svg" alt="MEKA – Mécanique du karting" class="logo">
-
-    <span class="badge"><span class="dot"></span>Site en construction</span>
-
-    <!-- Étape 1 : mot de passe -->
-    <section id="gate">
-      <h1>Ça arrive bientôt</h1>
-      <p class="lead">Le nouveau site officiel de l'association MEKA est en cours de préparation. Accès réservé au bureau.</p>
-      <form id="gate-form" autocomplete="off">
-        <label for="pwd">Mot de passe</label>
-        <input type="password" id="pwd" name="pwd" required autofocus>
-        <div class="msg" id="msg" role="alert"></div>
-        <button type="submit" class="btn">Entrer</button>
-      </form>
+  <div data-site-header></div>
+  <main id="main">
+    <section class="hero">
+      <div class="hero__media"><img src="assets/img/home-hero.webp" alt="" style="object-position:center" fetchpriority="high"></div>
+      <div class="speedlines" aria-hidden="true"></div>
+      <div class="hero__index" aria-hidden="true">23</div>
+      <div class="wrap hero__inner">
+        <p class="eyebrow" data-reveal>Association étudiante · ESTACA Laval</p>
+        <h1 data-split>Du stand à la piste, <span class="accent">on fait rouler</span> nos idées</h1>
+        <p class="lead" data-reveal style="--d:300ms">MEKA rend accessible la mécanique, la préparation et la compétition karting, sur piste comme sur terre, à tous les étudiants de l'ESTACA.</p>
+        <div class="btn-row" data-reveal style="--d:450ms">
+          <a href="#projets" class="btn" data-magnetic>Découvrir nos projets <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="rejoindre.html" class="btn btn--ghost">Nous rejoindre</a>
+        </div>
+        <div class="hero__meta" data-reveal style="--d:600ms"><span>Depuis 2016</span><span>104 membres</span><span>Association loi 1901</span></div>
+      </div>
+      <div class="scroll-cue" aria-hidden="true"></div>
     </section>
-
-    <!-- Étape 2 : accès accordé -->
-    <section id="inside" class="hidden">
-      <h1>Bienvenue au stand</h1>
-      <p class="lead">Le site de l'asso est en cours de développement. En attendant, le site simracing est déjà en piste :</p>
-      <a href="/DriversRoom/" class="btn">
-        Accéder au Driver's Room
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      <button type="button" class="logout" id="logout">Verrouiller la page</button>
-    </section>
-
-    <div class="links">
-      <a href="https://www.helloasso.com/associations/meka" target="_blank" rel="noopener noreferrer">HelloAsso</a>
-      <a href="https://discord.gg/jB6yDhQFyw" target="_blank" rel="noopener noreferrer">Discord</a>
-      <a href="https://www.youtube.com/@asso_meka" target="_blank" rel="noopener noreferrer">YouTube</a>
+    <div class="checker" aria-hidden="true"></div>
+    <div class="ticker" aria-hidden="true">
+      <div class="marquee" data-clone><div class="marquee__track" style="--speed:35s">
+        <span>Endurance KFS</span><span>Kart-cross électrique</span><span>ESTACUP</span><span>Estakart</span><span>Initiations mécanique</span><span>Analyse de data</span><span>Sprint Series</span>
+      </div></div>
     </div>
+
+    <section class="section section--dark">
+      <div class="wrap">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow" data-reveal>MEKA en chiffres</p>
+            <h2 data-split>Une association <span class="outline">à plein régime</span></h2>
+          </div>
+          <p class="lead" data-reveal style="--d:150ms">Créée en 2016 sur les bases d'ICAE, l'ancienne association de rallye de l'école, MEKA s'est imposée comme l'une des associations techniques majeures de l'ESTACA Laval.</p>
+        </div>
+        <div class="stats">
+          <div class="stat" style="--d:0ms"><div class="stat__num"><span data-count="104">0</span></div><div class="stat__label">Membres en 2025-2026</div></div>
+          <div class="stat" style="--d:120ms"><div class="stat__num"><span data-count="10">0</span><small>ans</small></div><div class="stat__label">De karting étudiant</div></div>
+          <div class="stat" style="--d:240ms"><div class="stat__num"><span data-count="6">0</span><small>h</small></div><div class="stat__label">Par manche d'endurance KFS</div></div>
+          <div class="stat" style="--d:360ms"><div class="stat__num"><span data-count="10">0</span></div><div class="stat__label">Saisons d'ESTACUP</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow" data-reveal>01 — Qui sommes-nous</p>
+          <h2 data-split>La porte d'entrée vers le <span class="accent">sport auto</span></h2>
+          <div data-reveal style="--d:150ms">
+            <p>L'association MEKA permet aux étudiants de découvrir l'univers du karting et du sport automobile à travers des projets et des événements tout au long de l'année.</p>
+            <p>Mécanique, gestion d'un week-end de course, préparation, compétition sur piste et sur terre : nos membres apprennent en faisant, encadrés par ceux qui sont passés par là avant eux.</p>
+            <div class="btn-row" style="margin-top:28px"><a href="association.html" class="link-arrow">Découvrir l'association <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          </div>
+        </div>
+        <div class="frame-wrap" data-reveal="right">
+          <div class="frame"><img src="assets/img/qui-sommes-nous.webp" alt="Étudiants et karts sur la grille du circuit Beausoleil" data-parallax="0.06" loading="lazy" width="546" height="292"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--paper2" id="projets">
+      <div class="wrap">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow" data-reveal>02 — Nos projets</p>
+            <h2 data-split>Cinq projets, <span class="accent">une même passion</span></h2>
+          </div>
+          <p class="lead" data-reveal style="--d:150ms">De l'endurance officielle FFSA au kart-cross 100 % électrique, en passant par le simracing et les initiations : chacun trouve sa place.</p>
+        </div>
+        <div class="projects" data-stagger="90">
+          <a href="kfs.html" class="project-card project-card--wide" data-tilt>
+            <div class="project-card__img"><img src="assets/img/kfs-hero.webp" alt="" loading="lazy"></div>
+            <span class="project-card__num">01</span>
+            <div class="project-card__body"><span class="project-card__tag">Compétition · FFSA</span><h3>KFS</h3>
+              <p>Quatre manches d'endurance de 6 heures dans le Championnat de France, en catégorie KFS 165.</p>
+              <span class="project-card__go">Voir le projet <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          </a>
+          <a href="sparkross.html" class="project-card project-card--wide" data-tilt>
+            <div class="project-card__img"><img src="assets/img/spk-hero.webp" alt="" loading="lazy"></div>
+            <span class="project-card__num">02</span>
+            <div class="project-card__body"><span class="project-card__tag">Ingénierie · Électrique</span><h3>Sparkross</h3>
+              <p>Concevoir et faire courir le premier kart-cross 100 % électrique conçu par des étudiants.</p>
+              <span class="project-card__go">Voir le projet <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          </a>
+          <a href="simracing.html" class="project-card" data-tilt>
+            <div class="project-card__img"><img src="assets/img/sim-hero.webp" alt="" loading="lazy"></div>
+            <span class="project-card__num">03</span>
+            <div class="project-card__body"><span class="project-card__tag">ESTACUP · eSport</span><h3>SimRacing</h3>
+              <p>Un championnat inter-étudiant et une équipe engagée en endurance sur iRacing.</p>
+              <span class="project-card__go">Voir le projet <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          </a>
+          <a href="evenementiel.html" class="project-card" data-tilt>
+            <div class="project-card__img"><img src="assets/img/sprint-series.webp" alt="" loading="lazy"></div>
+            <span class="project-card__num">04</span>
+            <div class="project-card__body"><span class="project-card__tag">Courses · Sorties</span><h3>Événementiel</h3>
+              <p>Estakart, MEKA Sprint Series, sorties à prix réduits et repas de l'asso.</p>
+              <span class="project-card__go">Voir le projet <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          </a>
+          <a href="initiations.html" class="project-card" data-tilt>
+            <div class="project-card__img"><img src="assets/img/loka-2.webp" alt="" loading="lazy"></div>
+            <span class="project-card__num">05</span>
+            <div class="project-card__body"><span class="project-card__tag">Mécanique · Data · LOKA</span><h3>Initiations</h3>
+              <p>Démonter un moteur deux-temps, lire une télémétrie, piloter un KFS : sans aucune expérience.</p>
+              <span class="project-card__go">Voir le projet <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split split--rev">
+        <div>
+          <p class="eyebrow" data-reveal>03 — À la une</p>
+          <h2 data-split>ESTACUP : la <span class="accent">saison 10</span> est lancée</h2>
+          <div data-reveal style="--d:150ms">
+            <p>Le championnat simracing de MEKA, ouvert aux étudiants de l'ESTACA et aux passionnés, attaque sa dixième saison. Calendrier, classements, livrées et inscriptions : tout se passe sur le Driver's Room.</p>
+            <div class="btn-row" style="margin-top:28px">
+              <a href="/DriversRoom/" class="btn" data-link="driversRoom" data-magnetic>Ouvrir le Driver's Room <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a href="simracing.html" class="link-arrow">Le projet SimRacing <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </div>
+        <div class="frame-wrap frame-wrap--checker" data-reveal="left">
+          <div class="frame frame--wide"><img src="assets/img/estacup.webp" alt="Course de l'ESTACUP sur simulateur" data-parallax="0.06" loading="lazy" width="1000" height="582"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight section--paper2">
+      <div class="wrap">
+        <div class="section-head section-head--center">
+          <p class="eyebrow" data-reveal>Ils nous font confiance</p>
+          <h2 data-split>Nos partenaires</h2>
+        </div>
+      </div>
+      <div class="marquee marquee--fade logo-strip" data-clone><div class="marquee__track" style="--speed:45s"><div class="logo-chip"><img src="assets/img/partners/estaca.png" alt="ESTACA" loading="lazy"></div><div class="logo-chip"><img src="assets/img/partners/beausoleil.png" alt="Circuit Beausoleil" loading="lazy"></div><div class="logo-chip"><img src="assets/img/partners/vega.png" alt="VEGA" loading="lazy"></div><div class="logo-chip"><img src="assets/img/partners/planet.png" alt="Planet Motorsport" loading="lazy"></div><div class="logo-chip"><img src="assets/img/partners/gkart53.png" alt="Gkart53" loading="lazy"></div><div class="logo-chip"><img src="assets/img/partners/dominos.png" alt="Domino's Pizza Laval" loading="lazy"></div><div class="logo-chip"><img src="assets/img/partners/redbull.png" alt="Red Bull" loading="lazy"></div><div class="logo-chip"><img src="assets/img/partners/warlock.png" alt="Warlock Production" loading="lazy"></div><div class="logo-chip"><img src="assets/img/partners/iraceplan.png" alt="iRacePlan" loading="lazy"></div></div></div>
+      <div class="wrap" style="text-align:center;margin-top:36px" data-reveal>
+        <a href="partenaires.html" class="link-arrow">Devenir partenaire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="cta" data-reveal="scale">
+          <p class="eyebrow" style="color:#fff">1A, 2A, 3A… tout le monde est le bienvenu</p>
+          <h2>Prêt à prendre le départ&nbsp;?</h2>
+          <p>Pas besoin d'expérience : il suffit d'être motivé. Adhère à MEKA et rejoins le projet qui te ressemble.</p>
+          <div class="btn-row">
+            <a href="rejoindre.html" class="btn" data-magnetic>Nous rejoindre <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a href="partenaires.html" class="btn btn--ghost">Nous soutenir</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
-
-  <footer>© MEKA · Mécanique du Karting · ESTACA Laval</footer>
-
-  <script>
-    // ------------------------------------------------------------------
-    //  Mot de passe TEMPORAIRE, le temps de construire le site.
-    //  ⚠️ Ce n'est PAS une vraie sécurité : le repo est public, donc
-    //  n'importe qui peut lire le code. Ça évite juste que des curieux
-    //  tombent sur la page en chantier. Ne rien mettre de confidentiel ici.
-    //
-    //  On stocke l'empreinte SHA-256 du mot de passe, pas le mot de passe
-    //  lui-même. Pour le changer : demander à Claude la nouvelle empreinte.
-    // ------------------------------------------------------------------
-    const PASSWORD_HASH = "273501424844c4311c2ec714c1c948cad8a8132140c1c2fd92915f70f1ac74d2";
-    const STORAGE_KEY = "meka-chantier-ok";
-
-    const gate = document.getElementById("gate");
-    const inside = document.getElementById("inside");
-    const form = document.getElementById("gate-form");
-    const input = document.getElementById("pwd");
-    const msg = document.getElementById("msg");
-
-    async function sha256(text) {
-      const data = new TextEncoder().encode(text);
-      const buf = await crypto.subtle.digest("SHA-256", data);
-      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
-    }
-
-    function showInside() {
-      gate.classList.add("hidden");
-      inside.classList.remove("hidden");
-    }
-    function showGate() {
-      inside.classList.add("hidden");
-      gate.classList.remove("hidden");
-      input.value = "";
-      input.focus();
-    }
-
-    // Mémorise l'accès le temps de la session du navigateur
-    try { if (sessionStorage.getItem(STORAGE_KEY) === "1") showInside(); } catch (e) {}
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      msg.textContent = "";
-      input.classList.remove("error");
-      try {
-        const hash = await sha256(input.value.trim());
-        if (hash === PASSWORD_HASH) {
-          try { sessionStorage.setItem(STORAGE_KEY, "1"); } catch (e) {}
-          showInside();
-        } else {
-          void input.offsetWidth; // relance l'animation
-          input.classList.add("error");
-          msg.textContent = "Mot de passe incorrect.";
-          input.select();
-        }
-      } catch (err) {
-        msg.textContent = "Ton navigateur ne permet pas la vérification. Essaie avec Chrome ou Firefox à jour.";
-      }
-    });
-
-    document.getElementById("logout").addEventListener("click", () => {
-      try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
-      showGate();
-    });
-  </script>
+  <div data-site-footer></div>
 </body>
 </html>
