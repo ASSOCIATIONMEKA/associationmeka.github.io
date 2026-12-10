@@ -199,10 +199,40 @@ function initHeader() {
 
 /* ---------- Transition entre les pages ---------- */
 function initPageTransitions() {
+  // Kart vu de profil (dessin simplifié), orienté vers la droite
+  const KART = '<svg class="pt__kart" viewBox="0 0 160 80" aria-hidden="true">' +
+    // pare-chocs arrière et châssis
+    '<rect x="6" y="52" width="18" height="7" rx="2" fill="currentColor"/>' +
+    '<path d="M20 60h132v4H20z" fill="currentColor"/>' +
+    // pilote : combinaison, bras, casque
+    '<path class="suit" d="M56 56 66 27c2-4 12-5 16 0l12 18h10v5H90l-6-6-4 12z"/>' +
+    '<circle cx="74" cy="17" r="11" fill="currentColor"/>' +
+    '<path d="M76 12h10v6H76z" style="fill:var(--ink)"/>' +
+    // volant
+    '<path d="M100 52 108 34" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>' +
+    '<path d="M104 30l8 7" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>' +
+    // pontons et nez avec plaque numéro
+    '<path d="M44 50h62l8 10H40z" fill="currentColor"/>' +
+    '<path d="M114 50h20l18 6v6h-34z" fill="currentColor"/>' +
+    '<path d="M136 52l14 5v4h-14z" style="fill:var(--kerb)"/>' +
+    // roues
+    '<circle cx="32" cy="62" r="15" style="fill:var(--ink)"/><circle cx="32" cy="62" r="7" fill="currentColor"/>' +
+    '<circle cx="128" cy="65" r="12" style="fill:var(--ink)"/><circle cx="128" cy="65" r="5.5" fill="currentColor"/>' +
+    '</svg>';
+  const LANES = 13;
+  const CENTER = 6;
+  // Grille de départ : couloirs visibles autour du centre, karts décalés
+  const grid = { 3: "47%", 4: "55%", 5: "44%", 7: "53%", 8: "45%", 9: "56%" };
+  let lanes = "";
+  for (let i = 0; i < LANES; i++) {
+    const x = grid[i];
+    const kart = x ? `<span class="pt__trail"></span>${KART}` : "";
+    lanes += `<div class="pt__lane${i === CENTER ? " is-accent" : ""}" style="--i:${i};${x ? `--x:${x};--k:${(i % 3) * 60}ms` : ""}">${kart}</div>`;
+  }
   const pt = document.createElement("div");
   pt.className = "pt";
   pt.setAttribute("aria-hidden", "true");
-  pt.innerHTML = '<img src="assets/img/meka.svg" alt="">';
+  pt.innerHTML = `<div class="pt__track">${lanes}</div><img class="pt__logo" src="assets/img/meka.svg" alt="">`;
   document.body.appendChild(pt);
 
   let arrived = false;
@@ -212,7 +242,7 @@ function initPageTransitions() {
     requestAnimationFrame(() => requestAnimationFrame(() => {
       pt.classList.remove("is-instant");
       pt.classList.add("is-leave");
-      setTimeout(() => pt.classList.remove("is-leave"), 900);
+      setTimeout(() => pt.classList.remove("is-leave"), 1300);
     }));
   }
 
@@ -228,7 +258,7 @@ function initPageTransitions() {
     e.preventDefault();
     try { sessionStorage.setItem("meka-pt", "1"); } catch (err) {}
     pt.classList.add("is-cover");
-    setTimeout(() => { location.href = url.href; }, 620);
+    setTimeout(() => { location.href = url.href; }, 900);
   });
   // Retour arrière depuis le cache : on enlève le rideau
   window.addEventListener("pageshow", (e) => { if (e.persisted) pt.classList.remove("is-cover", "is-leave"); });
