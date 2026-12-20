@@ -1488,3 +1488,15 @@ body[data-theme="sparkross"] .hero--vitrine .speedlines::before { background: re
 .timeline[data-scrollimg] .tl-item.is-active h3 { color: var(--blue); }
 .timeline[data-scrollimg] .tl-item.is-active::before { background: var(--kerb); border-color: var(--kerb); transform: rotate(45deg) scale(1.25); }
 @media (max-width: 860px) { .tl-side { position: static; } .tl-photo { display: none; } }
+/* Avatar du bureau : initiales (à remplacer par une photo si besoin : <img class="org__avatar" src="..."> ) */
+.org__role { display: grid; grid-template-columns: 44px 1fr; column-gap: 12px; align-items: center; }
+.org__role > small, .org__role > strong { grid-column: 1 / -1; }
+.org__avatar {
+  width: 44px; height: 44px; margin-top: 12px; display: grid; place-items: center; object-fit: cover;
+  font-family: var(--display); font-weight: 800; font-style: italic; font-stretch: 110%; font-size: .95rem;
+  background: var(--blue); color: #fff;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+}
+.org__role--lead .org__avatar { background: var(--kerb); }
+.org__role .org__name { margin-top: 12px; line-height: 1.25; }
+.org__role .org__avatar { display: grid; color: #fff; font-size: .95rem; margin-top: 12px; }
