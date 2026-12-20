@@ -1891,3 +1891,6 @@ a.pv__logo:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
   .cta.has-hud { grid-template-columns: 1fr; }
   .cta__hud { max-width: 320px; }
 }
+/* Le cadre du logo garde toujours la même taille, quel que soit le logo */
+.pv__logo { contain: size; }
+.pv__logo img { max-height: min(120px, 100%); }

@@ -176,17 +176,34 @@
     const bg = box.querySelector(".pv__name-bg");
     const thumbs = [...box.querySelectorAll(".pv__thumb")];
 
+    const tpl = (p, k) => `<p class="pv__count">Partenaire ${String(k + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}</p>
+        <h3>${p.name}</h3>${p.slogan ? `<p class="pv__slogan">${p.slogan}</p>` : ""}<p>${p.text}</p>
+        <div class="pv__tags">${p.tags.map((t) => `<span>${t}</span>`).join("")}</div>
+        ${p.url ? `<a class="pv__site" href="${p.url}" target="_blank" rel="noopener noreferrer">Visiter le site de ${p.name} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>` : ""}`;
+
     function render() {
       const p = items[i];
       box.style.setProperty("--c", p.color);
       logo.src = p.logo; logo.alt = p.name;
       if (p.url) { logoLink.href = p.url; logoLink.title = `${p.name} : voir le site`; } else { logoLink.removeAttribute("href"); }
       bg.textContent = p.name;
-      text.innerHTML = `<p class="pv__count">Partenaire ${String(i + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}</p>
-        <h3>${p.name}</h3>${p.slogan ? `<p class="pv__slogan">${p.slogan}</p>` : ""}<p>${p.text}</p>
-        <div class="pv__tags">${p.tags.map((t) => `<span>${t}</span>`).join("")}</div>
-        ${p.url ? `<a class="pv__site" href="${p.url}" target="_blank" rel="noopener noreferrer">Visiter le site de ${p.name} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>` : ""}`;
+      text.innerHTML = tpl(p, i);
       thumbs.forEach((t, k) => t.classList.toggle("is-active", k === i));
+      // le bloc ne rétrécit jamais (évite les petits sauts restants)
+      requestAnimationFrame(() => { const h = box.offsetHeight; if (h > boxH) { boxH = h; box.style.minHeight = h + "px"; } });
+    }
+    let boxH = 0;
+    // Hauteur constante : on mesure le texte le plus long et on réserve sa place
+    function lockHeight() {
+      const probe = text.cloneNode(false);
+      probe.removeAttribute("aria-live");
+      probe.style.cssText = `position:absolute;visibility:hidden;pointer-events:none;left:0;top:0;width:${text.clientWidth}px;min-height:0;transition:none;`;
+      text.parentElement.appendChild(probe);
+      let max = 0;
+      items.forEach((p, k) => { probe.innerHTML = tpl(p, k); max = Math.max(max, probe.offsetHeight); });
+      probe.remove();
+      text.style.minHeight = max + "px";
+      boxH = 0; box.style.minHeight = "";
     }
     function go(n, dir) {
       n = (n + items.length) % items.length;
@@ -209,6 +226,9 @@
     swipe(box, (d) => { stop(); go(i + d, d); });
     mouse(box);
     render();
+    lockHeight();
+    let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(lockHeight, 150); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(lockHeight);
     // Défile tout seul tant que personne n'y touche
     if (!reduce && "IntersectionObserver" in window) {
       new IntersectionObserver(([e]) => {
