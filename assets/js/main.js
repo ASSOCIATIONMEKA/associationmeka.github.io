@@ -363,7 +363,7 @@ function countUp(scope) {
 function initParallax() {
   if (reduceMotion) return;
   const items = [...document.querySelectorAll("[data-parallax]")];
-  const heroImg = document.querySelector(".hero__media img");
+  const heroImg = document.querySelector(".hero__media img, .hero__media video");
   if (!items.length && !heroImg) return;
   let ticking = false;
   const update = () => {
