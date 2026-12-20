@@ -27,7 +27,7 @@
     },
     {
       key: "sparkross", href: "sparkross.html", word: "Électrique",
-      bg: "#1C35C9", accent: "#7DF9FF",
+      bg: "#FFC72C", accent: "#1C35C9", light: true,
       img: "assets/img/sc-sparkross.webp", kind: "vehicle",
       tag: "Projet 02 · Ingénierie",
       title: "Sparkross",
@@ -128,6 +128,7 @@
     root.style.setProperty("--sc-bg", p.bg);
     root.style.setProperty("--sc-accent", p.accent);
     root.dataset.project = p.key;
+    root.classList.toggle("sc--light", !!p.light);
     word.textContent = `${p.word} · ${p.word}`;
     text.innerHTML = textHTML(p);
     panel.innerHTML = panelHTML(p);

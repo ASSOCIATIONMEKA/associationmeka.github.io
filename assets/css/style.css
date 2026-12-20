@@ -1169,3 +1169,23 @@ p + p { margin-top: 1em; }
   .sc__nav { gap: 8px; }
 }
 .sc__title--long { font-size: clamp(2.4rem, 4.4vw, 4.2rem); }
+
+/* Vitrine : variante fond clair (Sparkross en jaune) */
+.showcase { transition: background-color .9s var(--ease-io), color .6s; }
+.showcase.sc--light { color: var(--ink); }
+.sc--light::before { background:
+    radial-gradient(ellipse 60% 55% at 55% 50%, rgba(255,255,255,.35), transparent 70%),
+    repeating-linear-gradient(-62deg, transparent 0 70px, rgba(0,0,0,.04) 70px 71px),
+    linear-gradient(180deg, rgba(0,0,0,.06), transparent 30%, transparent 70%, rgba(0,0,0,.1)); }
+.sc--light .sc__word { color: rgba(14,16,20,.08); }
+.sc--light .sc__desc { color: rgba(14,16,20,.75); }
+.sc--light .sc__chips span { border-color: rgba(14,16,20,.3); }
+.sc--light .sc__big small, .sc--light .sc__panel dt, .sc--light .sc__hint, .sc--light .sc__count { color: rgba(14,16,20,.6); }
+.sc--light .sc__count b { color: var(--ink); }
+.sc--light .sc__panel { background: rgba(255,255,255,.35); border-color: rgba(14,16,20,.15); }
+.sc--light .sc__panel dl div { border-bottom-color: rgba(14,16,20,.12); }
+.sc--light .sc__cta { color: #fff; }
+.sc--light .sc__arrow { color: var(--ink); border-color: rgba(14,16,20,.4); }
+.sc--light .sc__arrow:hover { background: var(--ink); color: #fff; }
+.sc--light .sc__thumb { border-color: rgba(14,16,20,.25); }
+.sc--light .sc__vehicle { filter: drop-shadow(0 30px 40px rgba(0,0,0,.3)); }
