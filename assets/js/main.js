@@ -487,6 +487,19 @@ function initMap() {
   });
 }
 
+/* ---------- Vidéo YouTube chargée seulement au clic ---------- */
+function initYouTube() {
+  document.querySelectorAll("[data-yt]").forEach((box) => {
+    const btn = box.querySelector("button");
+    if (!btn) return;
+    btn.addEventListener("click", () => {
+      const id = encodeURIComponent(box.dataset.yt);
+      box.classList.add("is-playing");
+      box.innerHTML = `<iframe title="${box.dataset.ytTitle || "Vidéo YouTube"}" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+    });
+  });
+}
+
 /* ---------- Liens de configuration (HelloAsso, Driver's Room…) ---------- */
 function fillConfigLinks() {
   document.querySelectorAll("[data-link]").forEach((a) => {
@@ -606,6 +619,7 @@ function boot() {
   initMagnetic();
   initForms();
   initMap();
+  initYouTube();
 
   const start = () => startLights().then(() => setTimeout(playHero, 120));
   // Si la page est verrouillée par le mot de passe provisoire, on attend le déverrouillage
