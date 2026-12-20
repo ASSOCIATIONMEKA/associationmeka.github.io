@@ -1954,3 +1954,51 @@ a.pv__logo:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
   .faq__tabs::-webkit-scrollbar { display: none; }
   .faq__tab { flex: none; }
 }
+
+/* ---------- Raccourci FAQ dans l'en-tête ---------- */
+.nav > a.nav-faq {
+  gap: 8px; margin-left: 8px; padding: 9px 16px 9px 14px;
+  font-family: var(--mono); font-weight: 500; font-stretch: normal;
+  font-size: .74rem; letter-spacing: .16em;
+  background: rgba(255,255,255,.08);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.22);
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  transition: background .25s, color .25s;
+}
+.nav > a.nav-faq::after { display: none; }
+.nav-faq svg { width: 18px; height: 18px; flex: none; transform-origin: 30% 90%; }
+.nav > a.nav-faq:hover, .nav > a.nav-faq[aria-current="page"] { background: var(--blue-light); color: var(--ink); }
+.nav > a.nav-faq:hover svg { animation: faq-bubble .5s var(--ease); }
+@keyframes faq-bubble { 0%,100% { transform: none; } 30% { transform: rotate(-12deg) scale(1.08); } 65% { transform: rotate(6deg); } }
+@media (prefers-reduced-motion: reduce) { .nav > a.nav-faq:hover svg { animation: none; } }
+@media (max-width: 1060px) {
+  .nav > a.nav-faq {
+    margin: 0; padding: 10px 0; gap: 14px; background: none; box-shadow: none; clip-path: none;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    font-family: var(--display); font-weight: 700; font-stretch: 108%; font-style: italic;
+    font-size: clamp(1.6rem, 6vw, 2.4rem); letter-spacing: .08em;
+  }
+  .nav > a.nav-faq:hover, .nav > a.nav-faq[aria-current="page"] { background: none; color: var(--blue-light); }
+  .nav-faq svg { width: .9em; height: .9em; color: var(--blue-light); }
+  .menu-open .nav > :nth-child(6) { transition-delay: .4s; }
+}
+.nav > a, .nav-drop > button { white-space: nowrap; }
+@media (min-width: 1061px) and (max-width: 1260px) {
+  .nav > a:not(.btn):not(.nav-faq), .nav-drop > button { padding-left: 10px; padding-right: 10px; }
+  .nav > a:not(.btn)::after, .nav-drop > button::after { left: 10px; right: 10px; }
+  .nav > a.nav-faq { padding: 9px 14px; margin-left: 6px; }
+  .nav > a.nav-faq span { display: none; }
+  .nav .btn { margin-left: 6px; }
+}
+.nav > *, .nav svg { flex-shrink: 0; }
+@media (min-width: 1061px) and (max-width: 1180px) {
+  .site-header .wrap { gap: 12px; }
+  .nav > a:not(.btn):not(.nav-faq), .nav-drop > button { padding-left: 8px; padding-right: 8px; letter-spacing: .06em; }
+  .nav > a:not(.btn)::after, .nav-drop > button::after { left: 8px; right: 8px; }
+  .nav .btn--sm { padding-left: 18px; padding-right: 18px; }
+}
+@media (min-width: 1061px) and (max-width: 1180px) {
+  .nav > a:not(.btn):not(.nav-faq), .nav-drop > button { font-size: .8rem; }
+  .nav .btn--sm svg { display: none; }
+}

@@ -30,6 +30,7 @@ document.documentElement.classList.add("js");
 
 /* ---------- Icônes ---------- */
 const ICONS = {
+  faq: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8 8 0 0 1-11.7 7.1L4 20l1.3-4.4a8 8 0 1 1 15.2-4.1z"/><path d="M10 9.4a2.2 2.2 0 0 1 4.2.8c0 1.5-2.1 1.9-2.1 3.1"/><path d="M12.1 15.9h.01"/></svg>',
   arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
   chevron: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
   up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
@@ -86,6 +87,7 @@ function renderHeader() {
         </div>
         <a href="partenaires.html"${cur("partenaires.html")}>Partenaires</a>
         <a href="contact.html"${cur("contact.html")}>Contact</a>
+        <a href="faq.html" class="nav-faq" title="Questions fréquentes" aria-label="FAQ, questions fréquentes"${cur("faq.html")}>${ICONS.faq}<span>FAQ</span></a>
         <a href="rejoindre.html" class="btn btn--sm"${cur("rejoindre.html")}>Nous rejoindre ${ICONS.arrow}</a>
       </nav>
       <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
