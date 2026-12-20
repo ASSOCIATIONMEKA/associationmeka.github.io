@@ -164,8 +164,6 @@ function initHeader() {
   const onScroll = () => {
     const y = window.scrollY;
     header.classList.toggle("is-solid", y > solidAt);
-    const goingDown = y > lastY && y > 300;
-    if (!document.body.classList.contains("menu-open")) header.classList.toggle("is-hidden", goingDown);
     lastY = y;
     if (progress) {
       const max = document.documentElement.scrollHeight - innerHeight;
@@ -179,7 +177,6 @@ function initHeader() {
     const open = document.body.classList.toggle("menu-open");
     burger.setAttribute("aria-expanded", open);
     burger.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
-    header.classList.remove("is-hidden");
   });
   const dropBtn = drop.querySelector("button");
   dropBtn.addEventListener("click", () => {
@@ -500,13 +497,102 @@ function fillConfigLinks() {
   document.querySelectorAll("[data-icon]").forEach((el) => { el.insertAdjacentHTML("beforeend", ICONS[el.dataset.icon] || ""); });
 }
 
+
+/* ---------- Sections : bords en biais entre couleurs différentes ---------- */
+function initSlants() {
+  const blocks = [...document.querySelectorAll("main > section, main > .ticker, .site-footer")];
+  let flip = false;
+  blocks.forEach((el, i) => {
+    const prev = el.previousElementSibling;
+    if (!prev || !blocks.includes(prev)) return;
+    if (prev.classList.contains("hero") || prev.classList.contains("ticker") || el.classList.contains("ticker")) return;
+    const bg = (n) => getComputedStyle(n).backgroundColor;
+    if (bg(prev) === bg(el) && !el.classList.contains("photo-band")) return;
+    el.classList.add("cut-top");
+    if (flip) el.classList.add("cut-rev");
+    flip = !flip;
+  });
+}
+
+/* ---------- Grand mot en filigrane derrière chaque section ---------- */
+function initBgWords() {
+  const words = [];
+  document.querySelectorAll("main > .section").forEach((sec, i) => {
+    const eb = sec.querySelector(".eyebrow");
+    if (!eb || sec.querySelector(".cta")) return;
+    const txt = eb.textContent.replace(/^\s*\d+\s*[—-]\s*/, "").trim();
+    if (!txt) return;
+    const w = document.createElement("div");
+    w.className = "bg-word";
+    w.setAttribute("aria-hidden", "true");
+    w.textContent = `${txt} · ${txt} · ${txt}`;
+    sec.prepend(w);
+    words.push({ el: w, sec, dir: i % 2 ? 1 : -1 });
+  });
+  if (!words.length || reduceMotion) return;
+  let ticking = false;
+  const update = () => {
+    const vh = innerHeight;
+    words.forEach(({ el, sec, dir }) => {
+      const r = sec.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      const p = (vh - r.top) / (vh + r.height);           // 0 → 1 pendant la traversée
+      el.style.transform = `translate3d(${(dir * (p - 0.5) * 35 - 10).toFixed(2)}vw, 0, 0)`;
+    });
+    ticking = false;
+  };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+}
+
+/* ---------- Textes d'intro qui s'allument mot à mot ---------- */
+function initScrubText() {
+  if (reduceMotion) return;
+  const items = [...document.querySelectorAll("main > .section .lead")].filter(el => !el.closest(".cta"));
+  items.forEach((el) => {
+    el.classList.add("scrub");
+    el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span class="sw">${w}</span>`).join(" ");
+  });
+  if (!items.length) return;
+  let ticking = false;
+  const update = () => {
+    const vh = innerHeight;
+    items.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      const p = Math.min(Math.max((vh * 0.88 - r.top) / (vh * 0.5), 0), 1);
+      const spans = el.children;
+      const n = Math.round(p * spans.length);
+      for (let i = 0; i < spans.length; i++) spans[i].classList.toggle("on", i < n);
+    });
+    ticking = false;
+  };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+}
+
+/* ---------- Lumière qui suit la souris sur les cartes ---------- */
+function initSpotlight() {
+  if (!matchMedia("(hover: hover)").matches) return;
+  document.querySelectorAll(".card").forEach((c) => {
+    c.addEventListener("pointermove", (e) => {
+      const r = c.getBoundingClientRect();
+      c.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      c.style.setProperty("--my", `${e.clientY - r.top}px`);
+    });
+  });
+}
+
 /* ---------- Démarrage ---------- */
 function boot() {
   renderHeader();
   renderFooter();
   fillConfigLinks();
+  initBgWords();
+  initScrubText();
   splitTitles();
   initHeader();
+  initSlants();
+  initSpotlight();
   initMarquees();
   initPageTransitions();
   initReveal();
