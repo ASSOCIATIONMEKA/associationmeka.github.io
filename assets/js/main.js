@@ -200,25 +200,9 @@ function initHeader() {
 /* ---------- Transition entre les pages ---------- */
 function initPageTransitions() {
   // Kart vu de profil (dessin simplifié), orienté vers la droite
-  const KART = '<svg class="pt__kart" viewBox="0 0 160 80" aria-hidden="true">' +
-    // pare-chocs arrière et châssis
-    '<rect x="6" y="52" width="18" height="7" rx="2" fill="currentColor"/>' +
-    '<path d="M20 60h132v4H20z" fill="currentColor"/>' +
-    // pilote : combinaison, bras, casque
-    '<path class="suit" d="M56 56 66 27c2-4 12-5 16 0l12 18h10v5H90l-6-6-4 12z"/>' +
-    '<circle cx="74" cy="17" r="11" fill="currentColor"/>' +
-    '<path d="M76 12h10v6H76z" style="fill:var(--ink)"/>' +
-    // volant
-    '<path d="M100 52 108 34" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>' +
-    '<path d="M104 30l8 7" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>' +
-    // pontons et nez avec plaque numéro
-    '<path d="M44 50h62l8 10H40z" fill="currentColor"/>' +
-    '<path d="M114 50h20l18 6v6h-34z" fill="currentColor"/>' +
-    '<path d="M136 52l14 5v4h-14z" style="fill:var(--kerb)"/>' +
-    // roues
-    '<circle cx="32" cy="62" r="15" style="fill:var(--ink)"/><circle cx="32" cy="62" r="7" fill="currentColor"/>' +
-    '<circle cx="128" cy="65" r="12" style="fill:var(--ink)"/><circle cx="128" cy="65" r="5.5" fill="currentColor"/>' +
-    '</svg>';
+  // Nos trois projets prennent le départ : Sparkross, KFS et SimRacing (vue du dessus)
+  const VEHICLES = { 3: "kfs", 4: "sparkross", 5: "sim", 7: "kfs", 8: "sparkross", 9: "sim" };
+  const KART = (v) => `<img class="pt__kart pt__kart--${v}" src="assets/img/pt-${v}.webp" alt="" decoding="async">`;
   const LANES = 13;
   const CENTER = 6;
   // Grille de départ : couloirs visibles autour du centre, karts décalés
@@ -226,7 +210,7 @@ function initPageTransitions() {
   let lanes = "";
   for (let i = 0; i < LANES; i++) {
     const x = grid[i];
-    const kart = x ? `<span class="pt__trail"></span>${KART}` : "";
+    const kart = x ? `<span class="pt__trail"></span>${KART(VEHICLES[i])}` : "";
     lanes += `<div class="pt__lane${i === CENTER ? " is-accent" : ""}" style="--i:${i};${x ? `--x:${x};--k:${(i % 3) * 60}ms` : ""}">${kart}</div>`;
   }
   const pt = document.createElement("div");

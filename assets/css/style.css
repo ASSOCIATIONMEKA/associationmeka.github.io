@@ -842,10 +842,9 @@ p + p { margin-top: 1em; }
 
 .pt__kart {
   position: absolute; top: 50%; left: var(--x, 50%);
-  height: 64%; width: auto; aspect-ratio: 160 / 80; overflow: visible;
+  height: 62%; width: auto; max-width: none;
   transform: translate(-60vmax, -50%);
-  color: var(--paper);
-  filter: drop-shadow(0 6px 10px rgba(0,0,0,.35));
+  filter: drop-shadow(0 8px 12px rgba(0,0,0,.55));
 }
 .pt__trail { /* traînée de vitesse derrière chaque kart */
   position: absolute; top: 50%; right: calc(100% - var(--x, 50%) + 2vmax);
@@ -854,9 +853,7 @@ p + p { margin-top: 1em; }
   background: linear-gradient(90deg, transparent, rgba(112,136,255,.55));
   border-radius: 99px;
 }
-.pt__kart .suit { fill: var(--blue); }
-.pt__lane:nth-child(3n) .pt__kart .suit { fill: var(--kerb); }
-.pt__lane:nth-child(3n+1) .pt__kart .suit { fill: var(--amber); }
+.pt__kart--sim { height: 66%; }
 .pt__lane.is-accent .pt__trail { background: linear-gradient(90deg, transparent, rgba(244,242,237,.6)); }
 
 .pt__logo {
