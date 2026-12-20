@@ -1,0 +1,5 @@
+# MEKA · Mécanique du Karting
+User-agent: *
+Allow: /
+
+Sitemap: https://associationmeka.github.io/sitemap.xml
