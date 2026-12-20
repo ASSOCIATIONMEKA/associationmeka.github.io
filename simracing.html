@@ -22,22 +22,30 @@
   <link rel="preload" as="image" href="assets/img/sim-hero.webp">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/vitrines.js" defer></script>
 </head>
-<body>
+<body data-theme="sim">
   <div data-site-header></div>
   <main id="main">
-    <section class="hero hero--page">
+    <section class="hero hero--page hero--vitrine" data-mouse>
       <div class="hero__media"><img src="assets/img/sim-hero.webp" alt="" style="object-position:center" fetchpriority="high"></div>
-      <div class="speedlines" aria-hidden="true"></div>
-      <div class="hero__index" aria-hidden="true">03</div>
-      <div class="wrap hero__inner">
-        <p class="eyebrow" data-reveal>Projet 03 · SimRacing</p>
-        <h1 data-split>Le sport auto, <span class="accent">en virtuel</span></h1>
-        <p class="lead" data-reveal style="--d:300ms">Lancé en 2016, le simracing est un projet majeur de MEKA : un championnat inter-étudiant, l'ESTACUP, et une équipe eSport engagée en compétition officielle.</p>
-        <div class="btn-row" data-reveal style="--d:450ms"><a href="/DriversRoom/" class="btn" data-link="driversRoom" data-magnetic>Ouvrir le Driver's Room <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="#esport" class="btn btn--ghost">L'équipe eSport</a></div>
+      <div class="hv__word" aria-hidden="true">Virtuel · Virtuel</div>
+      <div class="deco" aria-hidden="true"><span class="d d1"></span><span class="d d2"></span><span class="d d3"></span><span class="d d4"></span><span class="d d5"></span></div>
+      <div class="wrap hero__inner hv__grid">
+        <div class="hv__text">
+          <p class="eyebrow" data-reveal>Projet 03 · SimRacing</p>
+          <h1 data-split>Le sport auto, <span class="accent">en virtuel</span></h1>
+          <p class="lead" data-reveal style="--d:300ms">Lancé en 2016, le simracing est un projet majeur de MEKA : un championnat inter-étudiant, l'ESTACUP, et une équipe eSport engagée en compétition officielle.</p>
+          <div class="btn-row" data-reveal style="--d:450ms"><a href="/DriversRoom/" class="btn" data-link="driversRoom" data-magnetic>Ouvrir le Driver's Room <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="#esport" class="btn btn--ghost">L'équipe eSport</a></div>
+        </div>
+        <div class="hv__stage" data-reveal="scale" style="--d:200ms"><img class="hv__vehicle" src="assets/img/sc-sim.webp" alt=""></div>
+        <aside class="hv__panel glass" data-reveal="right" style="--d:500ms" aria-label="Fiche projet">
+          <p class="glass__title">Fiche projet</p>
+          <dl><div><dt>Championnat</dt><dd>ESTACUP</dd></div><div><dt>Endurance</dt><dd>CFE · GOFIR</dd></div><div><dt>Courses</dt><dd>4 à 12 h</dd></div><div><dt>Diffusion</dt><dd>Twitch</dd></div></dl>
+        </aside>
       </div>
     </section>
-        <section class="section">
+    <section class="section">
       <div class="wrap split">
         <div>
           <p class="eyebrow" data-reveal>Le championnat</p>

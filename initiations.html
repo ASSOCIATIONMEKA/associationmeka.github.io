@@ -22,22 +22,30 @@
   <link rel="preload" as="image" href="assets/img/init-hero.webp">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/vitrines.js" defer></script>
 </head>
-<body>
+<body data-theme="init">
   <div data-site-header></div>
   <main id="main">
-    <section class="hero hero--page">
+    <section class="hero hero--page hero--vitrine" data-mouse>
       <div class="hero__media"><img src="assets/img/init-hero.webp" alt="" style="object-position:center" fetchpriority="high"></div>
-      <div class="speedlines" aria-hidden="true"></div>
-      <div class="hero__index" aria-hidden="true">05</div>
-      <div class="wrap hero__inner">
-        <p class="eyebrow" data-reveal>Projet 05 · Initiations</p>
-        <h1 data-split>Apprendre, <span class="accent">sans prérequis</span></h1>
-        <p class="lead" data-reveal style="--d:300ms">Parce que le partage est notre moteur, nous ouvrons nos projets techniques aux étudiants de l'ESTACA, le temps d'une journée ou d'une demi-journée.</p>
-
+      <div class="hv__word" aria-hidden="true">Initiation · Initiation</div>
+      <div class="deco" aria-hidden="true"><span class="d d1"></span><span class="d d2"></span><span class="d d3"></span><span class="d d4"></span><span class="d d5"></span></div>
+      <div class="wrap hero__inner hv__grid">
+        <div class="hv__text">
+          <p class="eyebrow" data-reveal>Projet 05 · Initiations</p>
+          <h1 data-split>Apprendre, <span class="accent">sans prérequis</span></h1>
+          <p class="lead" data-reveal style="--d:300ms">Parce que le partage est notre moteur, nous ouvrons nos projets techniques aux étudiants de l'ESTACA, le temps d'une journée ou d'une demi-journée.</p>
+          
+        </div>
+        <div class="hv__stage" data-reveal="scale" style="--d:200ms"><div class="hv__photo"><img src="assets/img/loka-2.webp" alt=""></div></div>
+        <aside class="hv__panel glass" data-reveal="right" style="--d:500ms" aria-label="Fiche projet">
+          <p class="glass__title">Fiche projet</p>
+          <dl><div><dt>Mécanique</dt><dd>Moteur 2-temps</dd></div><div><dt>Data</dt><dd>Télémétrie</dd></div><div><dt>Pilotage</dt><dd>KFS (LOKA)</dd></div><div><dt>Pour qui</dt><dd>Tous les étudiants</dd></div></dl>
+        </aside>
       </div>
     </section>
-        <section class="section">
+    <section class="section">
       <div class="wrap">
         <div class="section-head section-head--split">
           <div>
@@ -61,7 +69,7 @@
         <p class="photo-band__sub" data-reveal style="--d:300ms">Mécanique, data et pilotage, ouverts à tous</p>
       </div>
     </section>
-    <section class="section section--dark">
+    <section class="section section--paper2">
       <div class="wrap split">
         <div>
           <p class="eyebrow" data-reveal>Le projet LOKA</p>

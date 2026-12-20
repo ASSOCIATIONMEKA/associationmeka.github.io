@@ -22,22 +22,30 @@
   <link rel="preload" as="image" href="assets/img/estakart-grid.webp">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/vitrines.js" defer></script>
 </head>
-<body>
+<body data-theme="events">
   <div data-site-header></div>
   <main id="main">
-    <section class="hero hero--page">
+    <section class="hero hero--page hero--vitrine" data-mouse>
       <div class="hero__media"><img src="assets/img/estakart-grid.webp" alt="" style="object-position:center" fetchpriority="high"></div>
-      <div class="speedlines" aria-hidden="true"></div>
-      <div class="hero__index" aria-hidden="true">04</div>
-      <div class="wrap hero__inner">
-        <p class="eyebrow" data-reveal>Projet 04 · Événementiel</p>
-        <h1 data-split>Rassembler autour <span class="accent">de la piste</span></h1>
-        <p class="lead" data-reveal style="--d:300ms">Courses de karting inter-étudiantes, sorties à prix réduits sur les grands événements de sport auto, repas associatifs : chaque année, MEKA fait vivre sa communauté.</p>
-
+      <div class="hv__word" aria-hidden="true">Événements · Événements</div>
+      <div class="deco" aria-hidden="true"><span class="d d1"></span><span class="d d2"></span><span class="d d3"></span><span class="d d4"></span><span class="d d5"></span></div>
+      <div class="wrap hero__inner hv__grid">
+        <div class="hv__text">
+          <p class="eyebrow" data-reveal>Projet 04 · Événementiel</p>
+          <h1 data-split>Rassembler autour <span class="accent">de la piste</span></h1>
+          <p class="lead" data-reveal style="--d:300ms">Courses de karting inter-étudiantes, sorties à prix réduits sur les grands événements de sport auto, repas associatifs : chaque année, MEKA fait vivre sa communauté.</p>
+          
+        </div>
+        <div class="hv__stage" data-reveal="scale" style="--d:200ms"><div class="hv__photo"><img src="assets/img/sprint-series.webp" alt=""></div></div>
+        <aside class="hv__panel glass" data-reveal="right" style="--d:500ms" aria-label="Fiche projet">
+          <p class="glass__title">Fiche projet</p>
+          <dl><div><dt>Estakart</dt><dd>3 h de course</dd></div><div><dt>Sprint Series</dt><dd>3 journées</dd></div><div><dt>Sorties</dt><dd>Tarifs réduits</dd></div><div><dt>Repas MEKA</dt><dd>Chaque hiver</dd></div></dl>
+        </aside>
       </div>
     </section>
-        <section class="section">
+    <section class="section">
       <div class="wrap split">
         <div>
           <p class="eyebrow" data-reveal>Début d'année</p>
@@ -64,7 +72,7 @@
         <div class="frame-wrap frame-wrap--checker" data-reveal="left"><div class="frame frame--wide"><img src="assets/img/sprint-series.webp" alt="Départ de nuit des MEKA Sprint Series" data-parallax="0.05" loading="lazy"></div></div>
       </div>
     </section>
-    <section class="section">
+    <section class="section section--dark">
       <div class="wrap split">
         <div>
           <p class="eyebrow" data-reveal>Toute l'année</p>
@@ -74,7 +82,7 @@
         <div class="frame-wrap" data-reveal="right"><div class="frame frame--wide"><img src="assets/img/sorties.webp" alt="Sortie MEKA aux 6H d'Angerville" data-parallax="0.05" loading="lazy"></div></div>
       </div>
     </section>
-    <section class="section section--dark">
+    <section class="section section--paper2">
       <div class="wrap split">
         <div>
           <p class="eyebrow" data-reveal>L'hiver</p>

@@ -22,22 +22,30 @@
   <link rel="preload" as="image" href="assets/img/spk-hero.webp">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/vitrines.js" defer></script>
 </head>
-<body>
+<body data-theme="sparkross">
   <div data-site-header></div>
   <main id="main">
-    <section class="hero hero--page">
+    <section class="hero hero--page hero--vitrine" data-mouse>
       <div class="hero__media"><img src="assets/img/spk-hero.webp" alt="" style="object-position:center 40%" fetchpriority="high"></div>
-      <div class="speedlines" aria-hidden="true"></div>
-      <div class="hero__index" aria-hidden="true">02</div>
-      <div class="wrap hero__inner">
-        <p class="eyebrow" data-reveal>Projet 02 · Ingénierie électrique</p>
-        <h1 data-split>Sparkross, le kart-cross <span class="accent">100 % électrique</span></h1>
-        <p class="lead" data-reveal style="--d:300ms">Devenir la première équipe étudiante à concevoir et faire courir un kart-cross électrique en compétition tout-terrain.</p>
-        <div class="btn-row" data-reveal style="--d:450ms"><a href="#fiche" class="btn" data-magnetic>La fiche technique <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="#investir" class="btn btn--ghost">Rejoindre le projet</a></div>
+      <div class="hv__word" aria-hidden="true">Électrique · Électrique</div>
+      <div class="deco" aria-hidden="true"><span class="d d1"></span><span class="d d2"></span><span class="d d3"></span><span class="d d4"></span><span class="d d5"></span></div>
+      <div class="wrap hero__inner hv__grid">
+        <div class="hv__text">
+          <p class="eyebrow" data-reveal>Projet 02 · Ingénierie électrique</p>
+          <h1 data-split>Sparkross, le kart-cross <span class="accent">100 % électrique</span></h1>
+          <p class="lead" data-reveal style="--d:300ms">Devenir la première équipe étudiante à concevoir et faire courir un kart-cross électrique en compétition tout-terrain.</p>
+          <div class="btn-row" data-reveal style="--d:450ms"><a href="#fiche" class="btn" data-magnetic>La fiche technique <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="#investir" class="btn btn--ghost">Rejoindre le projet</a></div>
+        </div>
+        <div class="hv__stage" data-reveal="scale" style="--d:200ms"><img class="hv__vehicle" src="assets/img/sc-sparkross.webp" alt=""></div>
+        <aside class="hv__panel glass" data-reveal="right" style="--d:500ms" aria-label="Fiche projet">
+          <p class="glass__title">Fiche projet</p>
+          <dl><div><dt>Puissance</dt><dd>50 kW</dd></div><div><dt>Couple</dt><dd>145 Nm</dd></div><div><dt>Batterie</dt><dd>13 kWh</dd></div><div><dt>Vitesse max</dt><dd>150 km/h</dd></div></dl>
+        </aside>
       </div>
     </section>
-        <section class="section">
+    <section class="section">
       <div class="wrap split">
         <div>
           <p class="eyebrow" data-reveal>Le projet</p>
@@ -91,13 +99,23 @@
     </section>
 
     <section class="section">
-      <div class="wrap split split--top">
-        <div style="position:sticky;top:110px">
+      <div class="wrap">
+        <div class="section-head">
           <p class="eyebrow" data-reveal>Où en sommes-nous</p>
           <h2 data-split>Le projet, <span class="accent">étape par étape</span></h2>
           <p class="lead" data-reveal style="--d:150ms">De la première idée aux premiers tests : le chemin parcouru depuis 2024.</p>
         </div>
-        <div class="timeline"><div class="tl-item"><div class="tl-date">Janvier – mai 2024</div><h3>Proposition du projet</h3><p>Proposition du projet en interne et lancement d'un premier dimensionnement moteur.</p></div><div class="tl-item"><div class="tl-date">Septembre 2024</div><h3>Lancement officiel</h3><p>Lancement du projet et des études de dimensionnement, recherche d'un constructeur partenaire.</p></div><div class="tl-item"><div class="tl-date">Octobre – décembre 2024</div><h3>Premier partenariat</h3><p>Premier partenariat avec un constructeur, fin du dimensionnement du châssis.</p></div><div class="tl-item"><div class="tl-date">Janvier 2025</div><h3>Le châssis prend forme</h3><p>Acquisition et assemblage du châssis, fin du dimensionnement des batteries.</p></div><div class="tl-item"><div class="tl-date">Février – avril 2025</div><h3>Gala des 100 ans de l'ESTACA</h3><p>Fin des études de dimensionnement et présentation du projet au gala des 100 ans de l'école.</p></div><div class="tl-item"><div class="tl-date">Mai – août 2025</div><h3>Chaîne de puissance</h3><p>Acquisition des éléments de la chaîne de puissance.</p></div><div class="tl-item"><div class="tl-date">Septembre – octobre 2025</div><h3>Intégration</h3><p>Implémentation complète de la chaîne de puissance, premiers essais et réglages.</p></div><div class="tl-item"><div class="tl-date">Novembre – décembre 2025</div><h3>Fin de construction</h3><p>Fin de construction du kart-cross et premiers tests.</p></div><div class="tl-item is-current"><div class="tl-date">Prochaine étape</div><h3>Premiers tours de roue sur la terre</h3><p>Objectif commun : réunir nos compétences et voir le Sparkross rouler sur une piste tout-terrain.</p></div></div>
+        <div class="timeline" data-tlv>
+          <div class="tl-item" data-img="assets/img/estaca-campus.webp" data-color="#1C35C9"><div class="tl-date">Janvier – mai 2024</div><h3>Proposition du projet</h3><p>Proposition du projet en interne et lancement d'un premier dimensionnement moteur.</p></div>
+          <div class="tl-item" data-img="assets/img/pepiniere.webp" data-color="#16299E"><div class="tl-date">Septembre 2024</div><h3>Lancement officiel</h3><p>Lancement du projet et des études de dimensionnement, recherche d'un constructeur partenaire.</p></div>
+          <div class="tl-item" data-img="assets/img/spk-hero.webp" data-color="#1C35C9"><div class="tl-date">Octobre – décembre 2024</div><h3>Premier partenariat</h3><p>Premier partenariat avec un constructeur, fin du dimensionnement du châssis.</p></div>
+          <div class="tl-item" data-img="assets/img/spk-blue-23.webp" data-color="#16299E"><div class="tl-date">Janvier 2025</div><h3>Le châssis prend forme</h3><p>Acquisition et assemblage du châssis, fin du dimensionnement des batteries.</p></div>
+          <div class="tl-item" data-img="assets/img/estaca-campus.webp" data-color="#1C35C9"><div class="tl-date">Février – avril 2025</div><h3>Gala des 100 ans de l'ESTACA</h3><p>Fin des études de dimensionnement et présentation du projet au gala des 100 ans de l'école.</p></div>
+          <div class="tl-item" data-img="assets/img/pepiniere.webp" data-color="#16299E"><div class="tl-date">Mai – août 2025</div><h3>Chaîne de puissance</h3><p>Acquisition des éléments de la chaîne de puissance.</p></div>
+          <div class="tl-item" data-img="assets/img/spk-hero.webp" data-color="#1C35C9"><div class="tl-date">Septembre – octobre 2025</div><h3>Intégration</h3><p>Implémentation complète de la chaîne de puissance, premiers essais et réglages.</p></div>
+          <div class="tl-item" data-img="assets/img/spk-blue-23.webp" data-color="#16299E"><div class="tl-date">Novembre – décembre 2025</div><h3>Fin de construction</h3><p>Fin de construction du kart-cross et premiers tests.</p></div>
+          <div class="tl-item is-current" data-img="assets/img/spk-hero.webp" data-color="#0E1014"><div class="tl-date">Prochaine étape</div><h3>Premiers tours de roue sur la terre</h3><p>Objectif commun : réunir nos compétences et voir le Sparkross rouler sur une piste tout-terrain.</p></div>
+        </div>
       </div>
     </section>
 

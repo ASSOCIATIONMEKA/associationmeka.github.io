@@ -22,22 +22,30 @@
   <link rel="preload" as="image" href="assets/img/kfs-hero.webp">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/vitrines.js" defer></script>
 </head>
-<body>
+<body data-theme="kfs">
   <div data-site-header></div>
   <main id="main">
-    <section class="hero hero--page">
+    <section class="hero hero--page hero--vitrine" data-mouse>
       <div class="hero__media"><img src="assets/img/kfs-hero.webp" alt="" style="object-position:center 30%" fetchpriority="high"></div>
-      <div class="speedlines" aria-hidden="true"></div>
-      <div class="hero__index" aria-hidden="true">01</div>
-      <div class="wrap hero__inner">
-        <p class="eyebrow" data-reveal>Projet 01 · Compétition</p>
-        <h1 data-split>KFS, l'endurance <span class="accent">en vrai</span></h1>
-        <p class="lead" data-reveal style="--d:300ms">Le Championnat et la Coupe de France d'endurance karting FFSA : quatre manches de 6 heures, une écurie gérée de A à Z par des étudiants.</p>
-        <div class="btn-row" data-reveal style="--d:450ms"><a href="#investir" class="btn" data-magnetic>Rejoindre l'équipe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div class="hv__word" aria-hidden="true">Endurance · Endurance</div>
+      <div class="deco" aria-hidden="true"><span class="d d1"></span><span class="d d2"></span><span class="d d3"></span><span class="d d4"></span><span class="d d5"></span></div>
+      <div class="wrap hero__inner hv__grid">
+        <div class="hv__text">
+          <p class="eyebrow" data-reveal>Projet 01 · Compétition</p>
+          <h1 data-split>KFS, l'endurance <span class="accent">en vrai</span></h1>
+          <p class="lead" data-reveal style="--d:300ms">Le Championnat et la Coupe de France d'endurance karting FFSA : quatre manches de 6 heures, une écurie gérée de A à Z par des étudiants.</p>
+          <div class="btn-row" data-reveal style="--d:450ms"><a href="#investir" class="btn" data-magnetic>Rejoindre l'équipe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </div>
+        <div class="hv__stage" data-reveal="scale" style="--d:200ms"><img class="hv__vehicle" src="assets/img/sc-kfs.webp" alt=""></div>
+        <aside class="hv__panel glass" data-reveal="right" style="--d:500ms" aria-label="Fiche projet">
+          <p class="glass__title">Fiche projet</p>
+          <dl><div><dt>Catégorie</dt><dd>KFS 165</dd></div><div><dt>Manches</dt><dd>4 par saison</dd></div><div><dt>Durée</dt><dd>6 h par manche</dd></div><div><dt>Moteur</dt><dd>125 cc</dd></div></dl>
+        </aside>
       </div>
     </section>
-        <section class="section">
+    <section class="section">
       <div class="wrap split">
         <div>
           <p class="eyebrow" data-reveal>Le championnat</p>
@@ -86,7 +94,7 @@
       </div>
     </section>
 
-    <section class="section" id="investir">
+    <section class="section section--dark" id="investir">
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow" data-reveal>Comment s'investir</p>
