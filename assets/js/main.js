@@ -387,6 +387,103 @@ function initMarquees() {
   });
 }
 
+/* ---------- Blocs d'appel à l'action : panneau « pit board » avec feux de départ ---------- */
+function initCtaHud() {
+  document.querySelectorAll(".cta").forEach((cta) => {
+    if (cta.querySelector(".cta__hud")) return;
+    const body = document.createElement("div");
+    body.className = "cta__body";
+    [...cta.children].filter((c) => !c.classList.contains("deco")).forEach((c) => body.appendChild(c));
+    cta.prepend(body);
+    const hud = document.createElement("div");
+    hud.className = "cta__hud";
+    hud.setAttribute("aria-hidden", "true");
+    hud.innerHTML = `<div class="cta__hud-top"><span>Pit board</span><span>MEKA</span></div>
+      <div class="cta__lights">${"<i></i>".repeat(5)}</div>
+      <div class="cta__hud-go"><span>Feu vert</span><b>GO</b></div>
+      <div class="cta__hud-bar"><span></span></div>`;
+    cta.appendChild(hud);
+    cta.classList.add("has-hud");
+  });
+}
+
+/* ---------- Bandeau des partenaires : défilement continu + glisser / swiper ----------
+   Le bandeau défile tout seul. On peut l'attraper à la souris ou au doigt pour
+   aller plus vite (avec de l'élan au lâcher), utiliser la molette horizontale
+   ou les flèches. Un clic sans glisser ouvre le site du partenaire. */
+function initDragMarquees() {
+  document.querySelectorAll(".marquee[data-drag]").forEach((box) => {
+    const track = box.querySelector(".marquee__track");
+    if (!track) return;
+    box.classList.add("is-js");
+    const secs = parseFloat(getComputedStyle(track).getPropertyValue("--speed")) || 40;
+    let half = 0, base = 0, x = 0, vel = 0, last = performance.now();
+    let down = false, moved = 0, startX = 0, prevX = 0, prevT = 0, pid = null;
+    const measure = () => { half = track.scrollWidth / 2; base = reduceMotion ? 0 : half / secs; };
+    measure();
+    addEventListener("resize", measure);
+    track.querySelectorAll("img").forEach((i) => i.addEventListener("load", measure, { once: true }));
+
+    const wrap = () => { if (half > 0) { while (x <= -half) x += half; while (x > 0) x -= half; } };
+    const frame = (t) => {
+      const dt = Math.min(0.05, (t - last) / 1000); last = t;
+      if (!down) {
+        x += (vel - base) * dt;
+        vel *= Math.pow(0.04, dt);           // l'élan retombe en ~1 s
+        if (Math.abs(vel) < 2) vel = 0;
+      }
+      wrap();
+      track.style.transform = `translate3d(${x}px,0,0)`;
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+
+    box.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      down = true; moved = 0; startX = prevX = e.clientX; prevT = performance.now(); vel = 0; pid = e.pointerId;
+    });
+    box.addEventListener("pointermove", (e) => {
+      if (!down || e.pointerId !== pid) return;
+      const now = performance.now(), dx = e.clientX - prevX;
+      x += dx; moved = Math.max(moved, Math.abs(e.clientX - startX));
+      if (moved > 6 && !box.classList.contains("is-dragging")) {
+        box.classList.add("is-dragging");
+        try { box.setPointerCapture(pid); } catch (_) {}
+      }
+      const dt = Math.max(1, now - prevT);
+      vel = 0.8 * (dx / dt * 1000) + 0.2 * vel;
+      prevX = e.clientX; prevT = now;
+    });
+    const release = () => {
+      if (!down) return;
+      down = false;
+      if (performance.now() - prevT > 80) vel = 0;  // relâché sans élan
+      vel = Math.max(-4000, Math.min(4000, vel));
+      setTimeout(() => box.classList.remove("is-dragging"), 0);
+    };
+    box.addEventListener("pointerup", release);
+    box.addEventListener("pointercancel", release);
+    box.addEventListener("click", (e) => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
+    box.addEventListener("dragstart", (e) => e.preventDefault());
+
+    box.addEventListener("wheel", (e) => {
+      const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+      if (!d) return;
+      e.preventDefault();
+      x -= d;
+    }, { passive: false });
+
+    const nav = document.createElement("div");
+    nav.className = "marquee__nav";
+    nav.innerHTML = `<button type="button" data-d="1" aria-label="Faire défiler vers la gauche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" data-d="-1" aria-label="Faire défiler vers la droite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`;
+    box.after(nav);
+    nav.querySelectorAll("button").forEach((b) => {
+      b.addEventListener("pointerdown", (e) => e.stopPropagation());
+      b.addEventListener("click", () => { vel += Number(b.dataset.d) * 1400; });
+    });
+  });
+}
+
 /* ---------- Inclinaison des cartes projets ---------- */
 function initTilt() {
   if (reduceMotion || !matchMedia("(hover: hover)").matches) return;
@@ -611,6 +708,8 @@ function boot() {
   initSlants();
   initSpotlight();
   initMarquees();
+  initDragMarquees();
+  initCtaHud();
   initPageTransitions();
   initReveal();
   initParallax();

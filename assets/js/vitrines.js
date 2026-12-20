@@ -145,7 +145,8 @@
       slogan: row.querySelector("h3 small")?.textContent.trim() || "",
       text: row.querySelector("p")?.innerHTML || "",
       tags: [...row.querySelectorAll(".tag")].map((t) => t.textContent),
-      color: row.dataset.color || "#2B45F0"
+      color: row.dataset.color || "#2B45F0",
+      url: row.dataset.url || ""
     }));
     if (!items.length) return;
     let i = 0, busy = false, timer = null, stopped = false;
@@ -158,7 +159,7 @@
       ${DECO}
       <div class="pv__name-bg" aria-hidden="true"></div>
       <div class="pv__slide">
-        <div class="pv__logo"><img alt=""></div>
+        <a class="pv__logo" target="_blank" rel="noopener noreferrer"><img alt=""></a>
         <div class="pv__text" aria-live="polite"></div>
       </div>
       <div class="pv__nav">
@@ -170,6 +171,7 @@
     src.after(box);
 
     const logo = box.querySelector(".pv__logo img");
+    const logoLink = box.querySelector(".pv__logo");
     const text = box.querySelector(".pv__text");
     const bg = box.querySelector(".pv__name-bg");
     const thumbs = [...box.querySelectorAll(".pv__thumb")];
@@ -178,10 +180,12 @@
       const p = items[i];
       box.style.setProperty("--c", p.color);
       logo.src = p.logo; logo.alt = p.name;
+      if (p.url) { logoLink.href = p.url; logoLink.title = `${p.name} : voir le site`; } else { logoLink.removeAttribute("href"); }
       bg.textContent = p.name;
       text.innerHTML = `<p class="pv__count">Partenaire ${String(i + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}</p>
         <h3>${p.name}</h3>${p.slogan ? `<p class="pv__slogan">${p.slogan}</p>` : ""}<p>${p.text}</p>
-        <div class="pv__tags">${p.tags.map((t) => `<span>${t}</span>`).join("")}</div>`;
+        <div class="pv__tags">${p.tags.map((t) => `<span>${t}</span>`).join("")}</div>
+        ${p.url ? `<a class="pv__site" href="${p.url}" target="_blank" rel="noopener noreferrer">Visiter le site de ${p.name} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>` : ""}`;
       thumbs.forEach((t, k) => t.classList.toggle("is-active", k === i));
     }
     function go(n, dir) {
