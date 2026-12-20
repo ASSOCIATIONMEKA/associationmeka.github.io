@@ -1500,3 +1500,68 @@ body[data-theme="sparkross"] .hero--vitrine .speedlines::before { background: re
 .org__role--lead .org__avatar { background: var(--kerb); }
 .org__role .org__name { margin-top: 12px; line-height: 1.25; }
 .org__role .org__avatar { display: grid; color: #fff; font-size: .95rem; margin-top: 12px; }
+
+/* =====================================================================
+   Équipe du bureau : cartes « pilote »
+   ===================================================================== */
+.team__intro p { color: var(--text-soft); }
+.team__group { margin-top: clamp(36px, 5vw, 56px); }
+.team__label {
+  display: flex; align-items: baseline; gap: 14px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--line);
+  font-family: var(--display); font-weight: 800; font-style: italic; font-stretch: 115%; text-transform: uppercase; font-size: clamp(1.1rem, 2vw, 1.5rem);
+}
+.team__label small { font-family: var(--mono); font-style: normal; font-weight: 500; font-size: .75rem; letter-spacing: .14em; color: var(--blue); }
+.team__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px; }
+.team__group--lead .team__grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+
+.member {
+  position: relative; background: #fff; border: 1px solid var(--line);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
+  transition: transform .45s var(--ease), box-shadow .45s;
+}
+.member:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(14,16,20,.12); }
+.member__visual {
+  position: relative; aspect-ratio: 4 / 3; overflow: hidden; display: grid; place-items: center;
+  background: var(--blue);
+  background-image: repeating-linear-gradient(-62deg, transparent 0 26px, rgba(255,255,255,.07) 26px 27px);
+}
+.member--lead .member__visual { background-color: var(--ink); aspect-ratio: 16 / 10; }
+.member__ini {
+  font-family: var(--display); font-weight: 900; font-style: italic; font-stretch: 125%;
+  font-size: clamp(3rem, 6vw, 4.6rem); line-height: 1; letter-spacing: -.02em;
+  color: transparent; -webkit-text-stroke: 2px rgba(255,255,255,.9);
+  transition: transform .6s var(--ease), color .4s;
+}
+.member:hover .member__ini { transform: scale(1.08) translateX(4px); color: rgba(255,255,255,.15); }
+.member__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.member__tag {
+  position: absolute; left: 12px; top: 12px;
+  font-family: var(--mono); font-size: .66rem; letter-spacing: .14em; text-transform: uppercase;
+  color: #fff; background: rgba(14,16,20,.35); padding: 4px 8px;
+}
+.member--lead .member__tag { background: var(--kerb); }
+.member__body { padding: 16px 18px 20px; }
+.member__role { font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
+.member__name { margin-top: 8px; font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.08; font-stretch: 108%; }
+.member--lead .member__name { font-size: clamp(1.3rem, 2vw, 1.6rem); }
+.member__in {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 14px;
+  font-family: var(--display); font-weight: 700; font-stretch: 108%; text-transform: uppercase; letter-spacing: .06em; font-size: .74rem;
+  color: var(--text-soft); transition: color .2s;
+}
+.member__in svg { width: 16px; height: 16px; color: #0A66C2; }
+.member__in:hover { color: #0A66C2; }
+.member__in--none { font-family: var(--mono); font-weight: 400; letter-spacing: .1em; font-size: .66rem; opacity: .6; }
+@media (max-width: 520px) { .team__grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } .member__body { padding: 12px 12px 16px; } }
+.team__grid { grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); }
+.team__group--lead .team__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.member--lead { display: grid; grid-template-columns: minmax(150px, 42%) 1fr; align-items: center; }
+.member--lead .member__visual { aspect-ratio: auto; height: 100%; min-height: 170px; }
+.member--lead .member__body { padding: 22px 24px; }
+@media (max-width: 760px) {
+  .team__group--lead .team__grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .member--lead { grid-template-columns: 130px 1fr; }
+  .member--lead .member__visual { min-height: 140px; }
+}
