@@ -15,13 +15,13 @@ const CONFIG = {
   helloasso: "https://www.helloasso.com/associations/meka",
   driversRoom: "/DriversRoom/",
   socials: {
-    instagram: "https://www.instagram.com/team_meka",
-    tiktok: "https://www.tiktok.com/@team_meka",
+    instagram: "https://www.instagram.com/asso_meka",
+    tiktok: "https://www.tiktok.com/@asso_meka",
     youtube: "https://www.youtube.com/@asso_meka",
     twitch: "https://twitch.tv/asso_meka",
     discord: "https://discord.gg/jB6yDhQFyw",
-    linkedin: "",   // à compléter
-    linktree: ""    // à compléter
+    linkedin: "https://linkedin.com/company/association-meka",
+    linktree: "https://linktr.ee/asso_meka"
   }
 };
 
