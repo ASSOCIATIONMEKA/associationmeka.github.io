@@ -22,6 +22,7 @@
   <link rel="preload" as="image" href="assets/img/home-hero-poster.webp">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/showcase.js" defer></script>
 </head>
 <body>
   <div data-site-header></div>
@@ -90,53 +91,8 @@
         <p class="photo-band__sub" data-reveal style="--d:300ms">De l'atelier de la Pépinière aux circuits de France</p>
       </div>
     </section>
-    <section class="section section--paper2" id="projets">
-      <div class="wrap">
-        <div class="section-head section-head--split">
-          <div>
-            <p class="eyebrow" data-reveal>02 — Nos projets</p>
-            <h2 data-split>Cinq projets, <span class="accent">une même passion</span></h2>
-          </div>
-          <p class="lead" data-reveal style="--d:150ms">De l'endurance officielle FFSA au kart-cross 100 % électrique, en passant par le simracing et les initiations : chacun trouve sa place.</p>
-        </div>
-        <div class="projects" data-stagger="90">
-          <a href="kfs.html" class="project-card project-card--wide" data-tilt>
-            <div class="project-card__img"><img src="assets/img/kfs-hero.webp" alt="" loading="lazy"></div>
-            <span class="project-card__num">01</span>
-            <div class="project-card__body"><span class="project-card__tag">Compétition · FFSA</span><h3>KFS</h3>
-              <p>Quatre manches d'endurance de 6 heures dans le Championnat de France, en catégorie KFS 165.</p>
-              <span class="project-card__go">Voir le projet <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-          </a>
-          <a href="sparkross.html" class="project-card project-card--wide" data-tilt>
-            <div class="project-card__img"><img src="assets/img/spk-hero.webp" alt="" loading="lazy"></div>
-            <span class="project-card__num">02</span>
-            <div class="project-card__body"><span class="project-card__tag">Ingénierie · Électrique</span><h3>Sparkross</h3>
-              <p>Concevoir et faire courir le premier kart-cross 100 % électrique conçu par des étudiants.</p>
-              <span class="project-card__go">Voir le projet <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-          </a>
-          <a href="simracing.html" class="project-card" data-tilt>
-            <div class="project-card__img"><img src="assets/img/sim-hero.webp" alt="" loading="lazy"></div>
-            <span class="project-card__num">03</span>
-            <div class="project-card__body"><span class="project-card__tag">ESTACUP · eSport</span><h3>SimRacing</h3>
-              <p>Un championnat inter-étudiant et une équipe engagée en endurance sur iRacing.</p>
-              <span class="project-card__go">Voir le projet <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-          </a>
-          <a href="evenementiel.html" class="project-card" data-tilt>
-            <div class="project-card__img"><img src="assets/img/sprint-series.webp" alt="" loading="lazy"></div>
-            <span class="project-card__num">04</span>
-            <div class="project-card__body"><span class="project-card__tag">Courses · Sorties</span><h3>Événementiel</h3>
-              <p>Estakart, MEKA Sprint Series, sorties à prix réduits et repas de l'asso.</p>
-              <span class="project-card__go">Voir le projet <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-          </a>
-          <a href="initiations.html" class="project-card" data-tilt>
-            <div class="project-card__img"><img src="assets/img/loka-2.webp" alt="" loading="lazy"></div>
-            <span class="project-card__num">05</span>
-            <div class="project-card__body"><span class="project-card__tag">Mécanique · Data · LOKA</span><h3>Initiations</h3>
-              <p>Démonter un moteur deux-temps, lire une télémétrie, piloter un KFS : sans aucune expérience.</p>
-              <span class="project-card__go">Voir le projet <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-          </a>
-        </div>
-      </div>
+    <section class="showcase" id="projets" data-showcase aria-label="Nos projets">
+      <noscript><div class="wrap" style="padding:120px 0"><h2>Nos projets</h2><p><a href="kfs.html">KFS</a> · <a href="sparkross.html">Sparkross</a> · <a href="simracing.html">SimRacing</a> · <a href="evenementiel.html">Événementiel</a> · <a href="initiations.html">Initiations</a></p></div></noscript>
     </section>
 
     <section class="section">
