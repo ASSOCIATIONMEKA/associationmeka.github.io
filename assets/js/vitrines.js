@@ -214,8 +214,45 @@
     }
   }
 
+
+  /* ---------- Frise au scroll : la photo à gauche suit l'étape en cours ---------- */
+  function buildScrollTimeline(tl) {
+    const items = [...tl.querySelectorAll(".tl-item")];
+    const box = tl.parentElement.querySelector(".tl-photo");
+    if (!items.length || !box) return;
+    const date = box.querySelector(".tl-photo__date");
+    let current = -1;
+    function show(k) {
+      if (k === current) return;
+      current = k;
+      items.forEach((it, j) => it.classList.toggle("is-active", j === k));
+      const it = items[k];
+      date.textContent = it.querySelector(".tl-date")?.textContent || "";
+      const src = it.dataset.img;
+      const old = box.querySelector("img:last-of-type");
+      if (!src || (old && old.getAttribute("src") === src)) return;
+      const previous = [...box.querySelectorAll("img")];
+      const img = new Image(); img.src = src; img.alt = ""; img.classList.add("is-old");
+      box.insertBefore(img, date);
+      requestAnimationFrame(() => requestAnimationFrame(() => img.classList.remove("is-old")));
+      setTimeout(() => previous.forEach((x) => x.remove()), 700);
+    }
+    let ticking = false;
+    const update = () => {
+      const line = innerHeight * 0.55;
+      let k = 0;
+      items.forEach((it, j) => { if (it.getBoundingClientRect().top < line) k = j; });
+      show(k);
+      ticking = false;
+    };
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+    items.forEach((it) => { if (it.dataset.img) { const p = new Image(); p.src = it.dataset.img; } });
+  }
+
   function boot() {
     document.querySelectorAll(".timeline[data-tlv]").forEach(buildTimeline);
+    document.querySelectorAll(".timeline[data-scrollimg]").forEach(buildScrollTimeline);
     document.querySelectorAll("[data-pv]").forEach(buildPartners);
     decorate();
   }
