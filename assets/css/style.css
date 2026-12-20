@@ -1565,3 +1565,8 @@ body[data-theme="sparkross"] .hero--vitrine .speedlines::before { background: re
   .member--lead { grid-template-columns: 130px 1fr; }
   .member--lead .member__visual { min-height: 140px; }
 }
+/* Photos du bureau : léger zoom et couleur au survol */
+.member__photo { filter: saturate(.9); transition: transform .8s var(--ease), filter .4s; }
+.member:hover .member__photo { transform: scale(1.06); filter: saturate(1.05); }
+.member__visual::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(14,16,20,.25), transparent 35%); }
+.member__tag { z-index: 1; }
