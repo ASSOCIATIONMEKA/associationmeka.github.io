@@ -9,7 +9,7 @@
 const CONFIG = {
   // Adresse Formspree (ex. "https://formspree.io/f/abcdwxyz").
   // Tant qu'elle est vide, les formulaires ouvrent la messagerie avec le message pré-rempli.
-  formEndpoint: "",
+  formEndpoint: "https://formspree.io/f/xoewkeyg",
   email: "meka@estaca.eu",
   helloassoAdhesion: "https://www.helloasso.com/associations/meka/adhesions/inscription-meka-2026-2027-1",
   helloasso: "https://www.helloasso.com/associations/meka",
@@ -578,6 +578,13 @@ function initForms() {
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (form.querySelector(".hp input")?.value) return; // anti-spam
+      const tu = form.dataset.form === "Rejoindre MEKA"; // tutoiement sur « Nous rejoindre », vouvoiement ailleurs
+      if (!form.checkValidity()) { // champs obligatoires et e-mail valide
+        status.className = "form__status err";
+        status.textContent = tu ? "Il manque une information : vérifie les champs signalés." : "Il manque une information : vérifiez les champs signalés.";
+        form.reportValidity();
+        return;
+      }
       const data = new FormData(form);
       const subject = `[Site MEKA] ${form.dataset.form}${data.get("sujet") ? " – " + data.get("sujet") : ""}`;
       const btn = form.querySelector("button[type=submit]");
@@ -588,7 +595,7 @@ function initForms() {
         for (const [k, v] of data.entries()) if (k !== "_gotcha" && v) lines.push(`${k.charAt(0).toUpperCase() + k.slice(1)} : ${v}`);
         location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
         status.className = "form__status ok";
-        status.textContent = "Ta messagerie s'ouvre avec le message prêt à envoyer.";
+        status.textContent = tu ? "Ta messagerie s'ouvre avec le message prêt à envoyer." : "Votre messagerie s'ouvre avec le message prêt à envoyer.";
         return;
       }
       data.append("_subject", subject);
@@ -600,10 +607,10 @@ function initForms() {
         if (!res.ok) throw new Error();
         form.reset();
         status.className = "form__status ok";
-        status.textContent = "Message envoyé, merci ! On te répond au plus vite.";
+        status.textContent = tu ? "Message envoyé, merci ! On te répond au plus vite." : "Message envoyé, merci ! Nous vous répondons au plus vite.";
       } catch (err) {
         status.className = "form__status err";
-        status.innerHTML = `L'envoi n'a pas marché. Écris-nous directement à <a href="mailto:${CONFIG.email}">${CONFIG.email}</a>.`;
+        status.innerHTML = `L'envoi n'a pas marché. ${tu ? "Écris" : "Écrivez"}-nous directement à <a href="mailto:${CONFIG.email}">${CONFIG.email}</a>.`;
       } finally {
         btn.disabled = false;
       }
