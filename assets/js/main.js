@@ -120,6 +120,7 @@ function renderFooter() {
             <li><a href="partenaires.html">Partenaires</a></li>
             <li><a href="rejoindre.html">Nous rejoindre</a></li>
             <li><a href="contact.html">Contact</a></li>
+            <li><a href="faq.html">Questions fréquentes</a></li>
             <li><a href="${CONFIG.driversRoom}">Driver's Room (simracing)</a></li>
           </ul>
         </div>
@@ -385,6 +386,41 @@ function initMarquees() {
     track.innerHTML += track.innerHTML;
     [...track.children].slice(track.children.length / 2).forEach(c => c.setAttribute("aria-hidden", "true"));
   });
+}
+
+/* ---------- FAQ : filtres par thème, recherche, une seule réponse ouverte ---------- */
+function initFaq() {
+  const root = document.querySelector(".faq");
+  if (!root) return;
+  const items = [...root.querySelectorAll(".faq__item")];
+  const groups = [...root.querySelectorAll(".faq__group")];
+  const tabs = [...root.querySelectorAll(".faq__tab")];
+  const search = root.querySelector("[data-faq-search]");
+  const empty = root.querySelector(".faq__empty");
+  let filter = "all";
+  const norm = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  function apply() {
+    const q = norm(search ? search.value.trim() : "");
+    let shown = 0;
+    items.forEach((it) => {
+      const ok = (filter === "all" || it.dataset.cat === filter) && (!q || norm(it.textContent).includes(q));
+      it.hidden = !ok; if (ok) shown++;
+    });
+    groups.forEach((g) => { g.hidden = !g.querySelector(".faq__item:not([hidden])"); });
+    if (empty) empty.hidden = shown > 0;
+  }
+  tabs.forEach((t) => t.addEventListener("click", () => {
+    filter = t.dataset.filter;
+    tabs.forEach((x) => x.classList.toggle("is-active", x === t));
+    apply();
+  }));
+  if (search) search.addEventListener("input", apply);
+  items.forEach((it) => it.addEventListener("toggle", () => {
+    if (it.open) items.forEach((o) => { if (o !== it) o.open = false; });
+  }));
+  // ouvrir une question depuis un lien faq.html#q05
+  const m = location.hash.match(/^#q(\d+)$/);
+  if (m && items[m[1] - 1]) { items[m[1] - 1].open = true; setTimeout(() => items[m[1] - 1].scrollIntoView({ block: "center" }), 400); }
 }
 
 /* ---------- Blocs d'appel à l'action : panneau « pit board » avec feux de départ ---------- */
@@ -710,6 +746,7 @@ function boot() {
   initMarquees();
   initDragMarquees();
   initCtaHud();
+  initFaq();
   initPageTransitions();
   initReveal();
   initParallax();
