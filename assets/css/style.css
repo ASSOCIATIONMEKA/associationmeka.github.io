@@ -1668,3 +1668,53 @@ body:not([data-theme]) .section--dark .frame-wrap { --th-glass: rgba(255,255,255
   .frame-cap::before { padding-right: 10px; }
   .frame-wrap .frame::before { inset: 8px; --l: 12px; }
 }
+
+/* ---------- Bloc « Faire un don » (particuliers) ---------- */
+.don__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+.don__steps { list-style: none; margin: 32px 0 0; padding: 0; border-top: 1px solid var(--line-inv); }
+.don__steps li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px; padding: 18px 0; border-bottom: 1px solid var(--line-inv); }
+.don__n { font-family: var(--display); font-weight: 900; font-style: italic; font-stretch: 120%; font-size: 1.9rem; line-height: 1; color: var(--th-accent); }
+.don__steps strong { display: block; font-family: var(--display); font-weight: 800; font-stretch: 110%; font-size: 1rem; text-transform: uppercase; letter-spacing: .02em; margin-bottom: 4px; }
+.don__steps p { margin: 0; color: var(--text-inv-soft); font-size: .95rem; }
+.don__for { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 26px; }
+.don__for-label { font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--text-inv-soft); }
+.don__for .kit { margin: 0; }
+.kit--inv li { background: var(--paper); color: var(--ink); }
+
+.don__board { position: relative; padding: clamp(22px, 2.6vw, 34px); }
+.don__board::after {             /* petit damier dans le coin, comme un panneau de stand */
+  content: ""; position: absolute; top: 18px; right: 18px; width: 22px; height: 22px;
+  background: conic-gradient(var(--th-accent) 25%, transparent 0 50%, var(--th-accent) 0 75%, transparent 0) 0 0 / 11px 11px;
+}
+.don__delta { display: flex; align-items: flex-end; gap: 18px; margin: 18px 0 14px; }
+.don__k { display: block; font-family: var(--mono); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--th-on-soft); margin-bottom: 6px; }
+.don__from, .don__to { display: block; font-family: var(--display); font-weight: 900; font-style: italic; font-stretch: 120%; line-height: .95; }
+.don__from { font-size: clamp(2rem, 3.4vw, 2.8rem); color: var(--th-on-soft); text-decoration: line-through; text-decoration-thickness: 3px; text-decoration-color: var(--kerb, #E5332A); }
+.don__to { font-size: clamp(3rem, 5.4vw, 4.6rem); color: var(--th-accent); }
+.don__arrow { padding-bottom: 14px; color: var(--th-on-soft); }
+.don__arrow svg { width: 28px; height: 28px; }
+.don__bar { position: relative; height: 8px; background: var(--th-glass-2); margin-bottom: 10px; }
+.don__bar span { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--th-accent); transition: width 1.4s var(--ease) .4s; }
+.don__board.is-in .don__bar span, html:not(.js) .don__bar span { width: 34%; }
+.don__bar em { position: absolute; right: 0; top: 14px; font-style: normal; font-family: var(--mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--th-accent); }
+.don__note { margin: 30px 0 8px; font-size: .88rem; color: var(--th-on-soft); }
+.don__board dl { margin: 0 0 22px; }
+.don__btn { width: 100%; justify-content: center; }
+.section--dark .don__btn { --bg: var(--th-accent); --fg: var(--th-accent-on); }
+.don__small { margin: 10px 0 0; text-align: center; font-size: .78rem; color: var(--th-on-soft); }
+.don__alt { margin-top: 40px; text-align: center; }
+
+@media (max-width: 900px) {
+  .don__grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .don__steps li { grid-template-columns: 48px minmax(0, 1fr); }
+  .don__n { font-size: 1.5rem; }
+  .don__delta { gap: 12px; }
+}
+.don__delta > div { align-self: stretch; display: flex; flex-direction: column; }
+.don__delta .don__k { margin-bottom: auto; padding-bottom: 6px; }
+.don__note { margin-bottom: 10px; }
+.don__receipt { margin: 0 0 18px; padding: 12px 14px; border-left: 3px solid var(--th-accent); background: var(--th-glass); font-size: .85rem; line-height: 1.5; color: var(--th-on-soft); }
+.don__receipt strong { color: var(--th-on); }
+.don__receipt a { color: var(--th-accent); text-decoration: underline; text-underline-offset: 3px; }
