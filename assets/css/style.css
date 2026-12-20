@@ -385,6 +385,7 @@ p + p { margin-top: 1em; }
 .marquee { overflow: hidden; position: relative; }
 .marquee__track { display: flex; width: max-content; animation: marquee var(--speed, 40s) linear infinite; }
 .marquee:hover .marquee__track { animation-play-state: paused; }
+.footer-big .marquee:hover .marquee__track { animation-play-state: running; } /* le texte du pied de page ne s'arrête jamais */
 .marquee--reverse .marquee__track { animation-direction: reverse; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 .marquee--fade { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }

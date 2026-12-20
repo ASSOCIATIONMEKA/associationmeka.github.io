@@ -100,7 +100,6 @@ function renderFooter() {
   const year = new Date().getFullYear();
   slot.outerHTML = `
   <footer class="site-footer">
-    <div class="checker checker--inv" aria-hidden="true"></div>
     <div class="footer-big" aria-hidden="true">
       <div class="marquee"><div class="marquee__track" style="--speed:30s">
         <span>Mécanique du karting&nbsp;<span class="outline">·&nbsp;Depuis 2016&nbsp;·&nbsp;</span></span>
