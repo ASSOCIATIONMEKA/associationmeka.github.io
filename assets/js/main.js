@@ -500,12 +500,16 @@ function fillConfigLinks() {
 
 /* ---------- Sections : bords en biais entre couleurs différentes ---------- */
 function initSlants() {
+  // Indicateur « faites défiler » sur chaque haut de page
+  document.querySelectorAll(".hero").forEach((h) => {
+    if (!h.querySelector(".scroll-cue")) h.insertAdjacentHTML("beforeend", '<div class="scroll-cue" aria-hidden="true"></div>');
+  });
   const blocks = [...document.querySelectorAll("main > section, main > .ticker, .site-footer")];
   let flip = false;
   blocks.forEach((el, i) => {
     const prev = el.previousElementSibling;
     if (!prev || !blocks.includes(prev)) return;
-    if (prev.classList.contains("hero") || prev.classList.contains("ticker") || el.classList.contains("ticker")) return;
+    if (prev.classList.contains("ticker") || el.classList.contains("ticker")) return;
     const bg = (n) => getComputedStyle(n).backgroundColor;
     if (bg(prev) === bg(el) && !el.classList.contains("photo-band")) return;
     el.classList.add("cut-top");

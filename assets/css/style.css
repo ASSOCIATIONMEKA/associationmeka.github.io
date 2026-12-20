@@ -318,7 +318,7 @@ p + p { margin-top: 1em; }
   overflow: hidden;
   isolation: isolate;
 }
-.hero--page { min-height: 78vh; min-height: 78svh; }
+.hero--page { min-height: 100vh; min-height: 100svh; }
 .hero--page h1 { font-size: clamp(2.4rem, 6vw, 5rem); max-width: 17ch; }
 .hero__media { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
 .hero__media img, .hero__media video {
@@ -1005,3 +1005,8 @@ p + p { margin-top: 1em; }
   .lead.scrub .sw { opacity: 1; }
 }
 .logo-chip:has(img[src*="undercut"]) { padding: 18px 12px; } /* logo très allongé */
+
+/* Haut de page plein écran : on laisse la place au biais de la section suivante */
+.hero .hero__inner { padding-bottom: calc(clamp(48px, 8vw, 96px) + var(--slant)); }
+.hero .hero__index { bottom: calc(clamp(48px, 8vw, 96px) + var(--slant)); }
+.hero .scroll-cue { bottom: calc(22px + var(--slant)); }
